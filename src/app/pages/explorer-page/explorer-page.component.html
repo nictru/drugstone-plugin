@@ -1,4 +1,4 @@
-<div id="appWindow" (window:resize)="onResize($event)" [ngClass]="{ fullscreen: drugstoneConfig.config.fullscreen }">
+<div id="appWindow" #appWindow (window:resize)="onResize($event)" [ngClass]="{ fullscreen: drugstoneConfig.config.fullscreen }">
 
   <div class="is-hidden-mobile fullheight" id="appContainer">
     <app-fa-icons></app-fa-icons>

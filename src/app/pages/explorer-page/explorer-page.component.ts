@@ -301,12 +301,13 @@ export class ExplorerPageComponent implements OnInit, AfterViewInit {
 
   @HostListener('window:resize', ['$event'])
   onResize(event) {
-    this.setWindowWidth(document.getElementById('appWindow').getBoundingClientRect().width);
+    this.setWindowWidth(this.appWindowElement.nativeElement.getBoundingClientRect().width);
   }
 
   @ViewChild('logger', { read: ElementRef, static: false }) loggerElement!: ElementRef;
   @ViewChild('mainColumn', { read: ElementRef, static: false }) mainColumn!: ElementRef;
   @ViewChild('sidebar', { read: ElementRef, static: false }) sidebar!: ElementRef;
+  @ViewChild('appWindow', { read: ElementRef, static: false }) appWindowElement!: ElementRef;
   updateMainColumnHeight() {
     if (!this.mainColumn || !this.sidebar) {
       return;
@@ -337,7 +338,6 @@ export class ExplorerPageComponent implements OnInit, AfterViewInit {
       itemsShowLimit: 3,
       allowSearchFilter: true
     };
-    this.setWindowWidth(document.getElementById('appWindow').getBoundingClientRect().width);
     this.analysis.setViewTokenCallback(this.setViewToken.bind(this));
     this.analysis.setTaskTokenCallback(this.setTaskToken.bind(this));
 
@@ -554,6 +554,9 @@ export class ExplorerPageComponent implements OnInit, AfterViewInit {
       // tslint:disable-next-line:no-eval
       eval(this.onload);
     }
+    
+    this.setWindowWidth(this.appWindowElement.nativeElement.getBoundingClientRect().width);
+    
     const sidebar = document.querySelector('.drugstone.sidebar') as HTMLElement;
     if (sidebar) {
       const sidebarWidth = Math.round(sidebar.getBoundingClientRect().width);
